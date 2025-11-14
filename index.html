@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Générateur de MDP</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <h1>Générateur de MDP</h1>
+      <div class="output-container">
+        <input type="text" id="password-output" value="" readonly />
+        <div>
+          <button id="copier">Copier</button>
+          <span id="isCopied">&#10004;</span>
+        </div>
+      </div>
+      <button id="generateButton">Générer mon mot de passe</button>
+
+      <div class="config">
+        <h2>Configuration :</h2>
+        <div class="range-part">
+          <h3>Longueur du mot de passe :</h3>
+          <div class="range-container">
+            <input
+              type="range"
+              id="password-length"
+              min="4"
+              max="24"
+              value="12"
+              oninput="document.getElementById('display-password-length').value=this.value"
+            />
+            <input
+              type="text"
+              id="display-password-length"
+              value="12"
+              readonly
+            />
+          </div>
+        </div>
+        <div class="checkbox-container">
+          <input type="checkbox" id="lowercase" checked />
+          <label for="lowercase">Utiliser des minuscules : a-z</label>
+
+          <input type="checkbox" id="upercase" checked />
+          <label for="upercase">Utiliser des majuscules : A-Z</label>
+
+          <input type="checkbox" id="number" checked />
+          <label for="number">Utiliser des chiffres : 0-9</label>
+
+          <input type="checkbox" id="symbols" checked />
+          <label for="symbols">Utiliser des symboles : !-?</label>
+
+          <input type="checkbox" id="ambigus" checked />
+          <label for="ambigus">Éviter les caractères ambigus</label>
+        </div>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
